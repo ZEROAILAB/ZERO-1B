@@ -35,7 +35,6 @@ def plot_metrics(records: list[dict], output_dir: Path) -> list[Path]:
         ) from exc
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    steps = [int(row["step"]) for row in records]
     outputs: list[Path] = []
 
     train_rows = [
@@ -53,7 +52,12 @@ def plot_metrics(records: list[dict], output_dir: Path) -> list[Path]:
         if train_rows:
             ax.plot([x for x, _ in train_rows], [y for _, y in train_rows], label="train loss")
         if val_rows:
-            ax.plot([x for x, _ in val_rows], [y for _, y in val_rows], marker="o", label="validation loss")
+            ax.plot(
+                [x for x, _ in val_rows],
+                [y for _, y in val_rows],
+                marker="o",
+                label="validation loss",
+            )
         ax.set_xlabel("Training step")
         ax.set_ylabel("Loss (nats per token)")
         ax.set_title("ZERO-1B training metrics")

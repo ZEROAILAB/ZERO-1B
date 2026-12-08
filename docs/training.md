@@ -22,17 +22,17 @@ python -m pip install -e ".[dev,data]"
 Train a tokenizer and encode text:
 
 ```bash
-python scripts/train_tokenizer.py --input corpus/train.txt corpus/val.txt --output artifacts/tokenizer.json --vocab-size 256
+python scripts/train_tokenizer.py --input corpus/train.txt corpus/val.txt --output artifacts/tokenizer.json --vocab-size 260
 python scripts/encode_corpus.py --tokenizer artifacts/tokenizer.json --train-text corpus/train.txt --val-text corpus/val.txt --output-dir data/tokens
 ```
 
-Use a model config with the exact tokenizer vocabulary size. Then:
+The byte-level tokenizer reserves the initial 256-byte alphabet plus four special tokens in this tiny example. Use a model config with the exact vocabulary size reported by the tokenizer. The included smoke config uses vocabulary size 260 for this example.
 
 ```bash
 zero1b train --config configs/smoke.json --data-dir data/tokens --out-dir runs/smoke --steps 100 --batch-size 2 --device cpu
 ```
 
-The included smoke config uses vocabulary size 256 to keep CPU tests small. For production tokenizers, create a matching model config and use an appropriately sized vocabulary.
+For production tokenizers, create a matching model config and use an appropriately sized vocabulary.
 
 ## Implemented safeguards
 

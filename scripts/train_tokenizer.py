@@ -20,6 +20,8 @@ def main() -> None:
     parser.add_argument("--output", default="artifacts/tokenizer.json")
     parser.add_argument("--vocab-size", type=int, default=16000)
     args = parser.parse_args()
+    if args.vocab_size < 260:
+        parser.error("--vocab-size should be at least 260 for byte-level BPE plus special tokens")
 
     tokenizer = Tokenizer(models.BPE(unk_token="[UNK]"))
     tokenizer.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
@@ -27,6 +29,7 @@ def main() -> None:
     trainer = trainers.BpeTrainer(
         vocab_size=args.vocab_size,
         min_frequency=2,
+        initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
         special_tokens=["[UNK]", "[BOS]", "[EOS]", "[PAD]"],
         show_progress=True,
     )

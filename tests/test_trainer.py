@@ -7,8 +7,9 @@ from zero1b.training.trainer import train
 def test_tiny_training_and_resume(tmp_path):
     data_dir = tmp_path / "tokens"
     data_dir.mkdir()
-    np.arange(128, dtype=np.uint16).tofile(data_dir / "train.bin")
-    np.arange(128, dtype=np.uint16).tofile(data_dir / "val.bin")
+    tokens = (np.arange(128, dtype=np.uint16) % 32).astype(np.uint16)
+    tokens.tofile(data_dir / "train.bin")
+    tokens.tofile(data_dir / "val.bin")
     config = ModelConfig(
         vocab_size=32, context_length=8, hidden_size=16,
         num_layers=1, num_attention_heads=2, intermediate_size=32,

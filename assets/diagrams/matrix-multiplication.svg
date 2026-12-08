@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="470" viewBox="0 0 950 470" role="img" aria-labelledby="title desc">
+<title id="title">Matrix multiplication shape diagram</title><desc id="desc">A 2 by 3 matrix multiplied by a 3 by 2 matrix gives a 2 by 2 matrix.</desc>
+<rect width="950" height="470" rx="26" fill="#091725"/><text x="48" y="62" fill="#EAF7FB" font-family="Arial" font-size="28" font-weight="700">Matrix multiplication · compatible dimensions</text>
+<g font-family="Arial" text-anchor="middle"><text x="220" y="135" fill="#A8CBD8" font-size="18">A · 2 × 3</text><text x="480" y="135" fill="#A8CBD8" font-size="18">B · 3 × 2</text><text x="755" y="135" fill="#A8CBD8" font-size="18">C = AB · 2 × 2</text></g>
+<g fill="none" stroke="#78B8CE" stroke-width="3"><path d="M110 165h-12v150h12M310 165h12v150h-12"/><path d="M385 165h-12v220h12M575 165h12v220h-12"/><path d="M675 165h-12v150h12M835 165h12v150h-12"/></g>
+<g fill="#EAF7FB" font-family="Arial" font-size="24" text-anchor="middle"><text x="145" y="210">a₁₁  a₁₂  a₁₃</text><text x="145" y="275">a₂₁  a₂₂  a₂₃</text><text x="420" y="210">b₁₁  b₁₂</text><text x="420" y="275">b₂₁  b₂₂</text><text x="420" y="340">b₃₁  b₃₂</text><text x="710" y="210">c₁₁  c₁₂</text><text x="710" y="275">c₂₁  c₂₂</text></g>
+<text x="345" y="260" fill="#E6B98A" font-family="Arial" font-size="28">×</text><text x="615" y="260" fill="#E6B98A" font-family="Arial" font-size="28">=</text>
+<text x="48" y="420" fill="#A8CBD8" font-family="Arial" font-size="16">Inner dimensions match (3). The output keeps the outer dimensions (2 × 2).</text>
+</svg>

@@ -6,7 +6,7 @@ import json
 import torch
 
 from zero1b.config import ModelConfig
-from zero1b.model import ZERO1B, count_parameters, count_parameters_from_config
+from zero1b.model import ZERO1B, count_parameters_from_config
 from zero1b.training.trainer import train
 
 
@@ -14,7 +14,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="zero1b")
     commands = parser.add_subparsers(dest="command", required=True)
 
-    inspect_parser = commands.add_parser("inspect", help="count model parameters without allocation")
+    inspect_parser = commands.add_parser(
+        "inspect", help="count model parameters without allocation"
+    )
     inspect_parser.add_argument("--config", default="configs/zero1b_base.json")
 
     smoke_parser = commands.add_parser("smoke", help="run a forward/backward smoke test")
@@ -47,7 +49,10 @@ def main() -> None:
             "parameters_millions": round(count / 1_000_000, 3),
             "fp32_weight_gib": round(count * 4 / (1024 ** 3), 3),
             "bf16_weight_gib": round(count * 2 / (1024 ** 3), 3),
-            "note": "Weight storage only; training also needs gradients, optimizer states and activations.",
+            "note": (
+                "Weight storage only; training also needs gradients, "
+                "optimizer states and activations."
+            ),
             "config": config.to_dict(),
         }, indent=2))
     elif args.command == "smoke":

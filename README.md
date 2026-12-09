@@ -13,6 +13,10 @@
   <p><em>Build carefully. Measure honestly. Make intelligence accessible.</em></p>
 </div>
 
+<p align="center">
+  <img src="assets/zero1b-hero.svg" alt="ZERO-1B intelligence research visual" width="100%"/>
+</p>
+
 ---
 
 **ZERO-1B** is an open research-engineering project from **ZERO AI Lab, Nepal**. The project aims to build a reproducible language-model research stack with a Nepali-first, multilingual agenda.

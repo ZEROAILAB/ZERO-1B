@@ -1,0 +1,15 @@
+{
+  "vocab_size": 16000,
+  "context_length": 2048,
+  "hidden_size": 2048,
+  "num_layers": 20,
+  "num_attention_heads": 16,
+  "intermediate_size": 8192,
+  "dropout": 0,
+  "tie_embeddings": true,
+  "bias": false,
+  "initializer_range": 0.02,
+  "position_embedding_type": "learned",
+  "norm_type": "layernorm",
+  "mlp_type": "gelu"
+}

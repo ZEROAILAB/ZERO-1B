@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use ZERO-1B, cite the repository and exact commit."
+title: "ZERO-1B"
+type: software
+authors:
+  - name: "ZERO AI Lab"
+repository-code: "https://github.com/ZEROAILAB/ZERO-1B"
+license: Apache-2.0
+version: 0.1.0

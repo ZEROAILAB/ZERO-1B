@@ -54,7 +54,9 @@ def prepare_data(
         raise ValueError("uint16 token files require a vocabulary of at most 65,536 IDs")
     eos_id = tokenizer.token_to_id("<EOS>")
     if eos_id is None:
-        raise ValueError("tokenizer must define the <EOS> special token to preserve document boundaries")
+        raise ValueError(
+            "tokenizer must define the <EOS> special token to preserve document boundaries"
+        )
     rng = random.Random(seed)
     output_dir.mkdir(parents=True, exist_ok=True)
     counts = {"train": 0, "validation": 0}
@@ -74,7 +76,9 @@ def prepare_data(
             documents[split] += 1
 
     if not documents["train"] or not documents["validation"]:
-        raise ValueError("split produced an empty partition; provide more documents or adjust the fraction")
+        raise ValueError(
+            "split produced an empty partition; provide more documents or adjust the fraction"
+        )
 
     tokenizer_hash = hashlib.sha256(tokenizer_path.read_bytes()).hexdigest()
     manifest: dict[str, int | float | str] = {
@@ -99,14 +103,21 @@ def prepare_data(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True, help="UTF-8 text or JSONL source")
-    parser.add_argument("--tokenizer", type=Path, required=True, help="Hugging Face Tokenizers JSON")
+    parser.add_argument(
+        "--tokenizer", type=Path, required=True, help="Hugging Face Tokenizers JSON"
+    )
     parser.add_argument("--output", type=Path, default=Path("data/bin"))
     parser.add_argument("--validation-fraction", type=float, default=0.02)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--text-field", default="text", help="JSONL field containing document text")
     args = parser.parse_args()
     result = prepare_data(
-        args.input, args.tokenizer, args.output, args.validation_fraction, args.seed, args.text_field
+        args.input,
+        args.tokenizer,
+        args.output,
+        args.validation_fraction,
+        args.seed,
+        args.text_field,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

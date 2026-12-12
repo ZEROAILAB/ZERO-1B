@@ -14,10 +14,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Fetch the PR branch directly: this repository uses SHA-256 commit
-          # IDs, which older checkout action versions misread as branch names.
+          # Initialize Git with the repository's SHA-256 object format.
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: init.defaultObjectFormat
+          GIT_CONFIG_VALUE_0: sha256
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

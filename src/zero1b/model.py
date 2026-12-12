@@ -80,8 +80,9 @@ class ZEROTransformer(nn.Module):
         self.apply(self._init_weights)
 
         for block in self.blocks:
-            nn.init.normal_(block.attn.proj.weight, mean=0.0, std=0.02 / math.sqrt(2 * config.n_layer))
-            nn.init.normal_(block.mlp.proj.weight, mean=0.0, std=0.02 / math.sqrt(2 * config.n_layer))
+            residual_std = 0.02 / math.sqrt(2 * config.n_layer)
+            nn.init.normal_(block.attn.proj.weight, mean=0.0, std=residual_std)
+            nn.init.normal_(block.mlp.proj.weight, mean=0.0, std=residual_std)
 
         if config.tie_embeddings:
             self.lm_head.weight = self.token_embedding.weight
@@ -144,7 +145,9 @@ class ZEROTransformer(nn.Module):
                     if top_k <= 0:
                         raise ValueError("top_k must be positive")
                     cutoff = torch.topk(next_logits, min(top_k, next_logits.size(-1))).values[:, -1]
-                    next_logits = next_logits.masked_fill(next_logits < cutoff[:, None], float("-inf"))
+                    next_logits = next_logits.masked_fill(
+                        next_logits < cutoff[:, None], float("-inf")
+                    )
                 probabilities = F.softmax(next_logits, dim=-1)
                 next_token = torch.multinomial(probabilities, num_samples=1)
                 input_ids = torch.cat((input_ids, next_token), dim=1)

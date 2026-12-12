@@ -146,7 +146,9 @@ def train(config_path: Path, device_name: str = "auto", resume: Path | None = No
         raise ValueError("precision must be fp32, bf16, or fp16")
     use_amp = device.type == "cuda" and precision in {"bf16", "fp16"}
     if precision != "fp32" and device.type != "cuda":
-        print(f"{device} training uses FP32; requested {precision} autocast is enabled only on CUDA.")
+        print(
+            f"{device} training uses FP32; requested {precision} autocast is enabled only on CUDA."
+        )
     amp_dtype = torch.bfloat16 if precision == "bf16" else torch.float16
     if use_amp and precision == "bf16" and not torch.cuda.is_bf16_supported():
         amp_dtype = torch.float16
@@ -160,7 +162,9 @@ def train(config_path: Path, device_name: str = "auto", resume: Path | None = No
     output_dir.mkdir(parents=True, exist_ok=True)
     log_path = output_dir / "metrics.jsonl"
     manifest_path = data_dir / "manifest.json"
-    data_manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else None
+    data_manifest = (
+        json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else None
+    )
     if data_manifest and int(data_manifest.get("vocab_size", -1)) != model_cfg.vocab_size:
         raise ValueError("data manifest vocabulary does not match the model config")
     batch_size = int(train_cfg["batch_size"])
@@ -216,7 +220,9 @@ def train(config_path: Path, device_name: str = "auto", resume: Path | None = No
                     "data_manifest": data_manifest,
                     "numpy_rng_state": np_rng.bit_generator.state,
                     "torch_rng_state": torch.get_rng_state(),
-                    "cuda_rng_state": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
+                    "cuda_rng_state": (
+                        torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+                    ),
                 })
         with log_path.open("a", encoding="utf-8") as log:
             log.write(json.dumps(record) + "\n")
@@ -232,7 +238,9 @@ def train(config_path: Path, device_name: str = "auto", resume: Path | None = No
                 "data_manifest": data_manifest,
                 "numpy_rng_state": np_rng.bit_generator.state,
                 "torch_rng_state": torch.get_rng_state(),
-                "cuda_rng_state": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
+                "cuda_rng_state": (
+                    torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
+                ),
             })
 
 

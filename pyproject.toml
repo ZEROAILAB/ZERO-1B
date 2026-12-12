@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zero1b"
+version = "0.1.0"
+description = "Readable decoder-only Transformer research implementation from ZERO AI LAB"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "ZERO AI LAB" }]
+dependencies = ["numpy>=1.26", "torch>=2.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+tokenizer = ["tokenizers>=0.22"]
+
+[project.scripts]
+zero1b-train = "zero1b.train:main"
+zero1b-prepare = "zero1b.prepare_data:main"
+zero1b-generate = "zero1b.generate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

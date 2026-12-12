@@ -1,61 +1,73 @@
-# Transformer and vector primer
+# Transformer, vectors, and the ZERO-1B implementation
 
-**Status: educational background and design questions.** ZERO-1B currently has no model code or selected architecture. This document explains a common decoder-only Transformer design so future contributors can reason about choices; it is not a specification of a completed ZERO model.
+**Status:** This note describes the implemented decoder-only PyTorch prototype and its design alternatives. The supplied ~1.03B configuration has not been trained.
 
 ## From text to vectors
 
-A tokenizer maps a string to IDs (x_1,\ldots,x_T\), where (x_t\in\{0,\ldots,V-1\}), (V) is vocabulary size, and (T) is sequence length. A learned embedding table (E\in\mathbb{R}^{V\times d}\) maps each ID to a (d)-dimensional vector (e_t=E[x_t]\). A vector is a coordinate representation learned by an optimization process; its coordinates do not have standalone semantic labels.
+A tokenizer maps text to IDs \(x_1,\ldots,x_T\), where \(x_t\in\{0,\ldots,V-1\}\), \(V\) is vocabulary size, and \(T\) is sequence length. A learned embedding table \(E\in\mathbb{R}^{V\times d}\) maps each ID to a \(d\)-dimensional vector \(e_t=E[x_t]\). These vector coordinates are learned parameters; they have no standalone semantic labels.
 
-Position information is added because self-attention alone does not encode sequence order. One common form is learned position embeddings (P\in\mathbb{R}^{C\times d}\), producing (h_t^{(0)}=E[x_t]+P[t]\), with maximum context (C). Other choices include sinusoidal position encodings or rotary transforms; no choice has been made for this repository.
-
-## Self-attention
-
-Given hidden states (H\in\mathbb{R}^{T\times d}\), learned projections produce queries, keys, and values: (Q=HW_Q\), (K=HW_K\), (V=HW_V\). Attention computes a weighted combination of value vectors:
+This implementation adds learned position vectors \(P\in\mathbb{R}^{C\times d}\) because self-attention alone does not encode sequence order:
 
 \[
-\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V.
+h_t^{(0)}=E[x_t]+P[t].
 \]
 
-Here (d_k) is the key width, and (M) is a mask. For causal language modeling, entries that would expose future positions are set to negative infinity before softmax. Multi-head attention repeats the calculation in several learned subspaces and combines the results. The original Transformer paper describes encoder-decoder translation; a decoder-only causal language model is a related architecture family, not the exact original model.
+Here \(C\) is the configured context limit. Sinusoidal encodings and rotary transforms are possible alternatives, not current features.
+
+## Causal self-attention
+
+For hidden states \(H\in\mathbb{R}^{B\times T\times d}\), learned projections produce queries, keys, and values. For one head:
+
+\[
+Q=HW_Q,\quad K=HW_K,\quad V=HW_V,
+\qquad
+\operatorname{Attn}(Q,K,V)=\operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_h}}+M\right)V.
+\]
+
+\(d_h=d/H\) is the head width and \(M\) masks future positions with negative infinity before softmax. The code splits the model width into heads and delegates the causal attention calculation to PyTorch's scaled dot-product attention API. The original Transformer paper describes an encoder-decoder sequence-transduction architecture; this implementation is a decoder-only causal model, a related but distinct design.
 
 ## Decoder block and objective
 
-A typical decoder block contains masked self-attention, residual connections, normalization, and a feed-forward network. A next-token model produces a distribution (p_\theta(x_t\mid x_{<t})) and is trained with cross-entropy:
+Each block is pre-LayerNorm: normalized hidden states pass through causal multi-head attention, then through a two-layer GELU MLP, with a residual connection around each sublayer. MLP width \(f\) is configurable and defaults to \(4d\). The last layer projects to vocabulary logits; the output matrix is tied to token embeddings by default.
+
+Training shifts each token window by one position and minimizes next-token cross-entropy:
 
 \[
 \mathcal{L}(\theta)=-\frac{1}{N}\sum_{t=1}^{N}\log p_\theta(x_t\mid x_{<t}).
 \]
 
-Lower loss on one held-out token stream indicates better prediction under that tokenization and distribution. It does not alone establish usefulness, factual reliability, safety, or quality on other languages and tasks.
+Loss measures prediction on the selected token stream. It does not by itself establish factuality, reasoning, safety, instruction following, or quality outside that distribution.
 
-## Parameter and compute budgeting
+## Parameter accounting
 
-For a conventional decoder with width (d), feed-forward width (f), (L) layers, vocabulary (V), and context capacity (C), a rough parameter budget is
+For width \(d\), MLP width \(f\), \(L\) layers, vocabulary \(V\), and context capacity \(C\), the leading parameter count with tied input/output weights is
 
 \[
-P\approx Vd+Cd+L(4d^2+2df)+P_{norm,bias}.
+P\approx Vd+Cd+L(4d^2+2df)+P_{bias,norm}.
 \]
 
-This assumes a four-projection attention block, a two-layer feed-forward network, learned token and position embeddings, and tied token/output weights counted once. Untied output weights add approximately (Vd). Exact counts depend on biases, normalization, embeddings, and implementation details. A billion-parameter target cannot be translated to one unique architecture without choosing these variables.
+Untied output weights add about \(Vd\). Exact counts also depend on biases and normalization; `ModelConfig.parameter_count()` includes these terms for this implementation.
 
-Dense self-attention has sequence-length compute and attention-score memory that scale approximately quadratically in (T). Training requirements also depend on batch size, precision, optimizer states, activation checkpointing, hardware, and implementation. Do not publish a GPU requirement until measured with a defined configuration.
+The supplied `configs/nepali_1b.toml` uses \(V=16{,}000\), \(C=2{,}048\), \(L=25\), \(d=1{,}792\), 28 heads of width 64, and MLP width 7,552. Its exact configured count is **1,030,723,200 parameters**. This count can be computed without allocating the model. It is not a checkpoint size or a training result.
 
-## Questions a design proposal must answer
+Dense self-attention's operations and attention-score memory grow approximately quadratically with sequence length \(T\). Actual training memory also includes parameters, gradients, optimizer states, activations, temporary workspaces, and framework overhead. Measure hardware needs on a specified setup; do not infer a GPU requirement from parameter count alone.
 
-1. Which languages, domains, and tasks are in scope, and what evidence supports the data mixture?
-2. How are sources licensed, deduplicated, filtered, split, and audited for leakage or personal data?
-3. Which tokenizer version and vocabulary are used? How are Nepali orthography and code-switching evaluated?
-4. What architecture, context length, parameter count, positional method, and normalization are selected, and why?
-5. Which objective, optimizer, schedule, initialization, seeds, and stopping rule are used?
-6. What validation protocol, baselines, task suites, uncertainty estimates, and contamination checks are planned?
-7. What hardware and wall-clock measurements establish memory, throughput, and cost?
-8. How will training artifacts, licenses, safety limits, and model release terms be documented?
+## Design questions for future experiments
 
-## Reference diagram
+1. Which licensed, documented Nepali and multilingual data sources support the intended use?
+2. How will deduplication, train/validation/test splits, contamination, and language variety be audited?
+3. Which tokenizer revision is used, and does its vocabulary size match the model config?
+4. Are learned positions, context length, MLP width, initialization, and tied embeddings appropriate for the task?
+5. Which optimizer, schedule, precision, effective batch size, stopping rule, and compute budget are justified?
+6. Which baselines and task-specific metrics test language coverage, generation, factuality, and safety?
+7. Which run logs and hashes are needed for another contributor to reproduce a result?
 
-<p align="center"><img src="transformer-concept.svg" alt="Conceptual decoder-only Transformer educational diagram" width="100%"/></p>
+## Architecture diagram
+
+<p align="center"><img src="transformer-concept.svg" alt="Implemented ZERO-1B decoder-only Transformer architecture" width="100%"/></p>
 
 ## References
 
-- Vaswani et al. (2017), [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Original Transformer encoder-decoder for sequence transduction; use it as architecture background, not evidence about ZERO-1B.
-- Sennrich, Haddow, and Birch (2016), [Neural Machine Translation of Rare Words with Subword Units](https://aclanthology.org/P16-1162/). Subword segmentation background; it does not establish that one tokenizer is best for Nepali.
+- Vaswani et al. (2017), [Attention Is All You Need](https://arxiv.org/abs/1706.03762), original encoder-decoder Transformer paper.
+- Sennrich, Haddow, and Birch (2016), [Neural Machine Translation of Rare Words with Subword Units](https://aclanthology.org/P16-1162/), subword segmentation background.
+- [PyTorch scaled dot-product attention documentation](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html), API used in the source.

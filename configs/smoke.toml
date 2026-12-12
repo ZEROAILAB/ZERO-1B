@@ -1,0 +1,26 @@
+[model]
+vocab_size = 1024
+block_size = 128
+n_layer = 2
+n_head = 4
+n_embd = 128
+dropout = 0.0
+bias = true
+tie_embeddings = true
+
+[training]
+data_dir = "data/bin"
+out_dir = "out/smoke"
+batch_size = 2
+gradient_accumulation_steps = 2
+max_iters = 4
+learning_rate = 0.0003
+min_learning_rate = 0.00003
+warmup_iters = 1
+weight_decay = 0.1
+grad_clip = 1.0
+eval_interval = 2
+eval_iters = 2
+checkpoint_interval = 2
+seed = 42
+precision = "fp32"

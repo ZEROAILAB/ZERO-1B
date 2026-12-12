@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">ZERO-1B decoder-only Transformer implementation</title>
+  <desc id="desc">The implemented sequence maps token IDs and learned positions to embedding vectors, applies repeated pre-LayerNorm causal attention and GELU feed-forward blocks, then produces next-token vocabulary logits with tied output and token-embedding weights.</desc>
+  <defs><style>.bg{fill:#0b1220}.box{fill:#111c2d;stroke:#58b7d8;stroke-width:2}.block{fill:#122238;stroke:#8aa4ba;stroke-width:2}.t{fill:#edf4fa;font:600 19px system-ui,sans-serif}.s{fill:#b2c2d0;font:15px system-ui,sans-serif}.a{stroke:#58b7d8;stroke-width:3;fill:none;marker-end:url(#arrow)}</style><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#58b7d8"/></marker></defs>
+  <rect class="bg" width="1200" height="430" rx="22"/><text class="t" x="40" y="48">ZERO-1B model path · implemented architecture, not a trained-model claim</text>
+  <rect class="box" x="40" y="145" width="160" height="96" rx="15"/><text class="t" x="73" y="183">Token IDs</text><text class="s" x="71" y="213">batch × steps</text>
+  <rect class="box" x="250" y="145" width="180" height="96" rx="15"/><text class="t" x="274" y="183">Embedding vectors</text><text class="s" x="275" y="213">E[x] + P[t]</text>
+  <rect class="block" x="480" y="112" width="320" height="164" rx="18"/><text class="t" x="538" y="148">Pre-LN block × L</text><rect class="box" x="510" y="166" width="260" height="42" rx="10"/><text class="s" x="548" y="193">causal multi-head attention</text><rect class="box" x="510" y="220" width="260" height="40" rx="10"/><text class="s" x="558" y="246">GELU MLP + residuals</text>
+  <rect class="box" x="850" y="145" width="150" height="96" rx="15"/><text class="t" x="875" y="183">Vocabulary</text><text class="s" x="881" y="213">logits → softmax</text>
+  <rect class="box" x="1040" y="145" width="125" height="96" rx="15"/><text class="t" x="1057" y="183">Next token</text><text class="s" x="1062" y="213">p(xₜ₊₁)</text>
+  <path class="a" d="M200 193h45M430 193h45M800 193h45M1000 193h35"/>
+  <text class="s" x="40" y="333">Training target: minimize next-token negative log probability. Output weights are tied to token embeddings by default.</text><text class="s" x="40" y="367">Architecture: learned absolute positions · configurable width / depth / context · LayerNorm · GELU MLP.</text><text class="s" x="40" y="401">The model code is implemented; the 1.03B configuration is a design target and has no published training run.</text>
+</svg>

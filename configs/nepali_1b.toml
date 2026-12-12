@@ -1,0 +1,29 @@
+# Design target only. No training corpus, run, checkpoint, or hardware estimate
+# is bundled with this configuration.
+[model]
+vocab_size = 16000
+block_size = 2048
+n_layer = 25
+n_head = 28
+n_embd = 1792
+n_ffn = 7552
+dropout = 0.0
+bias = true
+tie_embeddings = true
+
+[training]
+data_dir = "data/bin"
+out_dir = "out/nepali_1b"
+batch_size = 1
+gradient_accumulation_steps = 64
+max_iters = 100000
+learning_rate = 0.0003
+min_learning_rate = 0.00003
+warmup_iters = 2000
+weight_decay = 0.1
+grad_clip = 1.0
+eval_interval = 500
+eval_iters = 20
+checkpoint_interval = 1000
+seed = 42
+precision = "bf16"

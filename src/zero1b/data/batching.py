@@ -11,10 +11,9 @@ def load_token_data(path: str | Path) -> np.memmap:
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(f"Token file not found: {path}")
-    data = np.memmap(path, dtype=np.uint16, mode="r")
-    if len(data) < 2:
-        raise ValueError(f"Token file is too small: {path}")
-    return data
+    if path.stat().st_size < 2 * np.dtype(np.uint16).itemsize:
+        raise ValueError(f"Token file must contain at least 2 uint16 tokens: {path}")
+    return np.memmap(path, dtype=np.uint16, mode="r")
 
 
 def sample_batch(

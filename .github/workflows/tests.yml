@@ -14,9 +14,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # The event's synthetic pull-request merge ref was missing on GitHub
-          # during the first run. Test the exact proposed commit instead.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Fetch the PR branch directly: this repository uses SHA-256 commit
+          # IDs, which older checkout action versions misread as branch names.
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

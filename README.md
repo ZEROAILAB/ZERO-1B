@@ -35,6 +35,13 @@ At this stage, the repository contains the project README and license. Model cod
 4. Add evaluation benchmarks and publish measured results.
 5. Publish inference examples and model artifacts only when they are ready.
 
+## Technical study notes
+
+- [Transformer and vector primer](docs/transformer-primer.md) introduces embeddings, self-attention, decoder-only language-model objectives, parameter budgeting, and questions a future implementation must answer.
+- [Conceptual architecture diagram](docs/transformer-concept.svg) is an educational reference, not a diagram of implemented ZERO-1B code.
+
+The repository still contains no model implementation, configuration, training data, or checkpoints. The study notes do not select an architecture or report experiment results.
+
 ## Contributing
 
 Research proposals and documentation improvements are welcome. Please distinguish proposed work from implemented functionality, and do not upload private datasets, credentials or data without redistribution rights.

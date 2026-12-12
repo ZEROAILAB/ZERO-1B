@@ -6,8 +6,8 @@ import argparse
 import hashlib
 from pathlib import Path
 
-from tokenizers import Tokenizer
 import torch
+from tokenizers import Tokenizer
 
 from .config import ModelConfig
 from .model import ZEROTransformer

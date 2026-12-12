@@ -2,7 +2,14 @@ import numpy as np
 import pytest
 import torch
 
-from zero1b.data import sample_batch
+from zero1b.data import load_token_data, sample_batch
+
+
+def test_load_token_data_rejects_empty_file(tmp_path):
+    path = tmp_path / "empty.bin"
+    path.write_bytes(b"")
+    with pytest.raises(ValueError, match="at least 2 uint16 tokens"):
+        load_token_data(path)
 
 
 def test_sample_batch_shapes_and_shift():

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img">
+<title>Training Experiment Loop</title><desc>A controlled iteration cycle: prepare, predict, optimize, checkpoint and validate.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1014"/><stop offset="1" stop-color="#17242A"/></linearGradient>
+ <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#293942" stroke-width="1"/></pattern>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#55D6C2"/></marker>
+</defs>
+<rect width="1400" height="820" fill="url(#bg)"/><rect width="1400" height="820" fill="url(#grid)" opacity=".6"/>
+<g font-family="Inter,Helvetica,Arial,sans-serif">
+<text x="76" y="78" fill="#55D6C2" font-size="18" font-weight="700" letter-spacing="4">04 / OPTIMIZATION</text>
+<text x="76" y="140" fill="#F3F5F2" font-size="46" font-weight="700">Training Experiment Loop</text>
+<text x="76" y="180" fill="#A6B2B4" font-size="19">A controlled iteration cycle: prepare, predict, optimize, checkpoint and validate.</text>
+
+<circle cx="700" cy="430" r="225" fill="none" stroke="#34434B" stroke-width="2" stroke-dasharray="5 12"/>
+<rect x="535" y="230" width="330" height="120" rx="17" fill="#121A20" stroke="#34434B" stroke-width="2"/><rect x="535" y="230" width="6" height="120" rx="3" fill="#89B9D2"/><text x="559" y="260" fill="#89B9D2" font-size="13" font-weight="700" letter-spacing="2">01 / INPUT</text><text x="559" y="295" fill="#F3F5F2" font-size="21" font-weight="700">Prepare batch</text><text x="559" y="326" fill="#A6B2B4" font-size="15">Dataset sampler and packed tokens</text>
+<rect x="910" y="360" width="330" height="120" rx="17" fill="#121A20" stroke="#34434B" stroke-width="2"/><rect x="910" y="360" width="6" height="120" rx="3" fill="#55D6C2"/><text x="934" y="390" fill="#55D6C2" font-size="13" font-weight="700" letter-spacing="2">02 / COMPUTE</text><text x="934" y="425" fill="#F3F5F2" font-size="21" font-weight="700">Forward pass</text><text x="934" y="456" fill="#A6B2B4" font-size="15">Predict next-token distribution</text>
+<rect x="535" y="535" width="330" height="120" rx="17" fill="#121A20" stroke="#34434B" stroke-width="2"/><rect x="535" y="535" width="6" height="120" rx="3" fill="#B7D98B"/><text x="559" y="565" fill="#B7D98B" font-size="13" font-weight="700" letter-spacing="2">03 / UPDATE</text><text x="559" y="600" fill="#F3F5F2" font-size="21" font-weight="700">Loss and gradients</text><text x="559" y="631" fill="#A6B2B4" font-size="15">Compute objective and optimizer step</text>
+<rect x="160" y="360" width="330" height="120" rx="17" fill="#121A20" stroke="#34434B" stroke-width="2"/><rect x="160" y="360" width="6" height="120" rx="3" fill="#E8B66A"/><text x="184" y="390" fill="#E8B66A" font-size="13" font-weight="700" letter-spacing="2">04 / EVIDENCE</text><text x="184" y="425" fill="#F3F5F2" font-size="21" font-weight="700">Validate and save</text><text x="184" y="456" fill="#A6B2B4" font-size="15">Metrics, checkpoint and run record</text>
+<path d="M865 290 Q980 300 1050 360" fill="none" stroke="#55D6C2" stroke-width="3"  marker-end="url(#arrow)"/><path d="M1070 480 Q1020 590 865 595" fill="none" stroke="#55D6C2" stroke-width="3"  marker-end="url(#arrow)"/><path d="M535 595 Q365 590 325 480" fill="none" stroke="#55D6C2" stroke-width="3"  marker-end="url(#arrow)"/><path d="M325 360 Q380 250 535 290" fill="none" stroke="#55D6C2" stroke-width="3"  marker-end="url(#arrow)"/>
+<rect x="540" y="390" width="320" height="95" rx="18" fill="#18232A" stroke="#34434B"/>
+<text x="700" y="430" text-anchor="middle" fill="#F3F5F2" font-size="24" font-weight="700">Experiment loop</text><text x="700" y="462" text-anchor="middle" fill="#A6B2B4" font-size="15">Repeat with traceable settings</text>
+<text x="700" y="700" text-anchor="middle" fill="#E8B66A" font-size="17">Conceptual workflow · training runs are not yet published in this repository</text>
+
+<text x="76" y="770" fill="#78878B" font-size="14" letter-spacing="2">ZERO AI LAB / ZERO-1B / RESEARCH VISUALIZATION</text>
+<text x="1322" y="770" fill="#78878B" font-size="14" text-anchor="end">04 · 10</text>
+</g></svg>

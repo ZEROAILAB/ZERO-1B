@@ -55,6 +55,52 @@ Ten original SVG diagrams created specifically for ZERO-1B. They use a dedicated
 ### 10 · Research roadmap
 ![Research roadmap](assets/diagrams/10-research-roadmap.svg)
 
+## ZERO-1B visual research atlas
+
+> **Research visualization note:** These diagrams describe proposed workflows and research intentions. They are not evidence of implemented components, completed training, benchmark scores, or released model artifacts.
+
+Ten original SVG diagrams designed specifically for ZERO-1B. They use an independent graphite, technical-teal and mineral-accent visual system. No ZERO-CODE visuals are reused.
+
+### 01 · Model blueprint
+
+![01 · Model blueprint](assets/diagrams/01-model-blueprint.svg)
+
+### 02 · Research data lifecycle
+
+![02 · Research data lifecycle](assets/diagrams/02-data-lifecycle.svg)
+
+### 03 · Tokenizer and language path
+
+![03 · Tokenizer and language path](assets/diagrams/03-tokenizer-path.svg)
+
+### 04 · Training experiment loop
+
+![04 · Training experiment loop](assets/diagrams/04-training-loop.svg)
+
+### 05 · Evaluation framework
+
+![05 · Evaluation framework](assets/diagrams/05-evaluation-matrix.svg)
+
+### 06 · Compute and resource planning
+
+![06 · Compute and resource planning](assets/diagrams/06-compute-planning.svg)
+
+### 07 · Safety and data boundaries
+
+![07 · Safety and data boundaries](assets/diagrams/07-safety-boundaries.svg)
+
+### 08 · Experiment registry
+
+![08 · Experiment registry](assets/diagrams/08-experiment-registry.svg)
+
+### 09 · Model release gates
+
+![09 · Model release gates](assets/diagrams/09-release-gates.svg)
+
+### 10 · Research roadmap
+
+![10 · Research roadmap](assets/diagrams/10-research-roadmap.svg)
+
 ## Research direction
 
 The project is intended to hold model configuration, training experiments, evaluation procedures and reproducible research notes as they are developed.

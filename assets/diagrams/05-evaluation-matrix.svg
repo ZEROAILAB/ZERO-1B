@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img">
+<title>Evaluation Framework</title><desc>Six independent lenses for judging model quality, reliability and operating cost.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1014"/><stop offset="1" stop-color="#17242A"/></linearGradient>
+ <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#293942" stroke-width="1"/></pattern>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#55D6C2"/></marker>
+</defs>
+<rect width="1400" height="820" fill="url(#bg)"/><rect width="1400" height="820" fill="url(#grid)" opacity=".6"/>
+<g font-family="Inter,Helvetica,Arial,sans-serif">
+<text x="76" y="78" fill="#55D6C2" font-size="18" font-weight="700" letter-spacing="4">05 / MEASUREMENT</text>
+<text x="76" y="140" fill="#F3F5F2" font-size="46" font-weight="700">Evaluation Framework</text>
+<text x="76" y="180" fill="#A6B2B4" font-size="19">Six independent lenses for judging model quality, reliability and operating cost.</text>
+
+<rect x="85" y="250" width="370" height="165" rx="17" fill="#121A20" stroke="#34434B" stroke-width="2"/><rect x="85" y="250" width="6" height="165" rx="3" fill="#55D6C2"/><text x="109" y="280" fill="#55D6C2" font-size="13" font-weight="700" letter-spacing="2">01 / LANGUAGE</text><text x="109" y="315" fill="#F3F5F2" font-size="21" font-weight="700">Language quality</text><text x="109" y="346" fill="#A6B2B4" font-size="15">Perplexity and curated language sets</text>
+<rect x="515" y="250" width="370" height="165" rx="17" fill="#121A20" stroke="#34434B" stroke-width="2"/><rect x="515" y="250" width="6" height="165" rx="3" fill="#89B9D2"/><text x="539" y="280" fill="#89B9D2" font-size="13" font-weight="700" letter-spacing="2">02 / TASKS</text><text x="539" y="315" fill="#F3F5F2" font-size="21" font-weight="700">Task performance</text><text x="539" y="346" fill="#A6B2B4" font-size="15">Held-out instruction and reasoning tasks</text>
+<rect x="945" y="250" width="370" height="165" rx="17" fill="#121A20" stroke="#34434B" stroke-width="2"/><rect x="945" y="250" width="6" height="165" rx="3" fill="#B7D98B"/><text x="969" y="280" fill="#B7D98B" font-size="13" font-weight="700" letter-spacing="2">03 / STRESS</text><text x="969" y="315" fill="#F3F5F2" font-size="21" font-weight="700">Robustness</text><text x="969" y="346" fill="#A6B2B4" font-size="15">Noise, context length and edge cases</text>
+<rect x="85" y="465" width="370" height="165" rx="17" fill="#121A20" stroke="#34434B" stroke-width="2"/><rect x="85" y="465" width="6" height="165" rx="3" fill="#E78378"/><text x="109" y="495" fill="#E78378" font-size="13" font-weight="700" letter-spacing="2">04 / RISK</text><text x="109" y="530" fill="#F3F5F2" font-size="21" font-weight="700">Safety</text><text x="109" y="561" fill="#A6B2B4" font-size="15">Risk probes and refusal behavior</text>
+<rect x="515" y="465" width="370" height="165" rx="17" fill="#121A20" stroke="#34434B" stroke-width="2"/><rect x="515" y="465" width="6" height="165" rx="3" fill="#E8B66A"/><text x="539" y="495" fill="#E8B66A" font-size="13" font-weight="700" letter-spacing="2">05 / SYSTEMS</text><text x="539" y="530" fill="#F3F5F2" font-size="21" font-weight="700">Efficiency</text><text x="539" y="561" fill="#A6B2B4" font-size="15">Latency, memory and token throughput</text>
+<rect x="945" y="465" width="370" height="165" rx="17" fill="#121A20" stroke="#34434B" stroke-width="2"/><rect x="945" y="465" width="6" height="165" rx="3" fill="#55D6C2"/><text x="969" y="495" fill="#55D6C2" font-size="13" font-weight="700" letter-spacing="2">06 / METHOD</text><text x="969" y="530" fill="#F3F5F2" font-size="21" font-weight="700">Reproducibility</text><text x="969" y="561" fill="#A6B2B4" font-size="15">Seeds, versions and repeatable runs</text>
+<text x="700" y="690" text-anchor="middle" fill="#A6B2B4" font-size="17">Publish protocols and raw context alongside every future score. No benchmark values are claimed here.</text>
+
+<text x="76" y="770" fill="#78878B" font-size="14" letter-spacing="2">ZERO AI LAB / ZERO-1B / RESEARCH VISUALIZATION</text>
+<text x="1322" y="770" fill="#78878B" font-size="14" text-anchor="end">05 · 10</text>
+</g></svg>

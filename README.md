@@ -23,40 +23,6 @@ This repository is an early research scaffold for ZERO's 1-billion-parameter lan
 
 ## ZERO-1B visual research atlas
 
-Ten original SVG diagrams created specifically for ZERO-1B. They use a dedicated graphite, technical-teal, and mineral-accent visual system and do not reuse ZERO-CODE diagrams.
-
-### 01 · Model blueprint
-![Model blueprint](assets/diagrams/01-model-blueprint.svg)
-
-### 02 · Research data lifecycle
-![Research data lifecycle](assets/diagrams/02-data-lifecycle.svg)
-
-### 03 · Tokenizer and language path
-![Tokenizer and language path](assets/diagrams/03-tokenizer-path.svg)
-
-### 04 · Training experiment loop
-![Training experiment loop](assets/diagrams/04-training-loop.svg)
-
-### 05 · Evaluation framework
-![Evaluation framework](assets/diagrams/05-evaluation-matrix.svg)
-
-### 06 · Compute and resource planning
-![Compute and resource planning](assets/diagrams/06-compute-planning.svg)
-
-### 07 · Safety and data boundaries
-![Safety and data boundaries](assets/diagrams/07-safety-boundaries.svg)
-
-### 08 · Experiment registry
-![Experiment registry](assets/diagrams/08-experiment-registry.svg)
-
-### 09 · Model release gates
-![Model release gates](assets/diagrams/09-release-gates.svg)
-
-### 10 · Research roadmap
-![Research roadmap](assets/diagrams/10-research-roadmap.svg)
-
-## ZERO-1B visual research atlas
-
 > **Research visualization note:** These diagrams describe proposed workflows and research intentions. They are not evidence of implemented components, completed training, benchmark scores, or released model artifacts.
 
 Ten original SVG diagrams designed specifically for ZERO-1B. They use an independent graphite, technical-teal and mineral-accent visual system. No ZERO-CODE visuals are reused.
@@ -107,7 +73,7 @@ The project is intended to hold model configuration, training experiments, evalu
 
 ## Current repository contents
 
-At this stage, the repository contains the project README, license, and ten research-atlas SVG diagrams. Model code, tokenizer assets, training data, checkpoints, inference interfaces, and evaluation results are not yet published here. Model code, tokenizer assets, training data, checkpoints, inference interfaces and evaluation results are not yet published here.
+At this stage, the repository contains the project README, license, and ten original research-atlas SVG diagrams. Model code, tokenizer assets, training data, checkpoints, inference interfaces, and evaluation results are not yet published here.
 
 ## Planned milestones
 
